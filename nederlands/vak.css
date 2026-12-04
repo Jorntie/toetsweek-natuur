@@ -295,6 +295,8 @@ textarea.nl-schrijf { width: 100%; min-height: 320px; font-size: 16px; line-heig
 .nl-bronlet { margin: 6px 0; padding: 8px 10px; border-radius: 10px; font-size: 14px; background: color-mix(in srgb, var(--nl-nuance) 14%, var(--card)); }
 .nl-bronlijst { margin: 14px 0 8px; padding: 10px 12px; border: 1.5px dashed var(--line); border-radius: 12px; font-size: 14px; }
 .nl-bronlijst p { margin: 4px 0; padding-left: 1.4em; text-indent: -1.4em; overflow-wrap: anywhere; }
+.nl-aant b { display: block; margin-top: 10px; }
+.nl-aant b:first-child { margin-top: 0; }
 .nl-bronnrs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 6px 0 10px; }
 .nl-bronnrs .btn { min-height: 44px; padding: 0; }
 .nl-feit { display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 44px; margin: 6px 0; padding: 8px 10px; text-align: left; font: inherit; font-size: 14px; color: var(--text); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; }

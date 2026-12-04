@@ -161,9 +161,9 @@
           <label class="schuif"><span>Aantal woorden</span><output>${inst.woorden}</output><input id="nl-w" type="range" min="200" max="1200" step="50" value="${inst.woorden}"></label>
           <label class="schuif"><span>Tijd in minuten</span><output>${inst.minuten}</output><input id="nl-m" type="range" min="30" max="180" step="5" value="${inst.minuten}"></label>
           <p class="meta">Weet je het nog niet? Laat de schuiven staan en pas ze aan zodra je de opdracht hebt.</p>
-          <p><b>Krijg je bronnen bij de opdracht?</b></p>
+          <p><b>Moet je in je tekst naar bronnen verwijzen?</b></p>
           <div class="keuze">${[["ja", "Ja"], ["nee", "Nee"], ["weetniet", "Weet ik niet"]].map((b) => `<button class="btn ${inst.bronnen === b[0] ? "aan" : ""}" data-bron="${b[0]}">${b[1]}</button>`).join("")}</div>
-          ${inst.bronnen !== "nee" ? `<div class="note tip"><b>Tip</b> Je hebt tien artikelen gelezen. Bij stap 3 kies je bij elk argument een feit of deskundige uit die bronnen; het plan zet de verwijzing (Auteur, jaar) en de bronnenlijst er meteen bij. Verzin nooit zelf cijfers.</div>` : ""}`;
+          ${inst.bronnen !== "nee" ? `<div class="note tip"><b>Tip</b> Op de toets heb je de artikelen niet bij je, alleen een paar aantekeningen. Bij stap 3 kies je bij elk argument een feit of deskundige uit je tien bronnen; het plan zet de verwijzing (Auteur, jaar) erbij. In de bronnenbank staat onder 'Aantekeningen' wat je hebt gekozen: dat neem je over op je blaadje. Verzin nooit zelf cijfers.</div>` : ""}`;
         w.querySelectorAll("[data-soort]").forEach((b) => (b.onclick = () => {
           if (p.soort && p.soort !== b.dataset.soort && (p.stelling || p.args.length) && !confirm("Je wisselt van tekstsoort. Je stelling of hoofdvraag wordt leeggemaakt; je argumenten blijven staan. Doorgaan?")) return;
           if (p.soort !== b.dataset.soort) { p.stelling = ""; p.tegen = null; }
@@ -413,7 +413,7 @@
           <div class="keuze" id="nl-soort"><button class="btn" data-soort="betoog">Betoog</button><button class="btn" data-soort="beschouwing">Beschouwing</button></div>
           <label class="schuif"><span>Woorddoel</span><output id="nl-ow"></output><input id="nl-w" type="range" min="200" max="1200" step="50" value="${inst.woorden}"></label>
           <label class="schuif"><span>Tijd</span><output id="nl-om"></output><input id="nl-m" type="range" min="30" max="180" step="5" value="${inst.minuten}"></label>
-          <p class="meta">Krijg je bronnen?</p><div class="keuze" id="nl-bron">${[["ja", "Ja"], ["nee", "Nee"], ["weetniet", "Weet ik niet"]].map((b) => `<button class="btn" data-bron="${b[0]}">${b[1]}</button>`).join("")}</div>
+          <p class="meta">Naar bronnen verwijzen?</p><div class="keuze" id="nl-bron">${[["ja", "Ja"], ["nee", "Nee"], ["weetniet", "Weet ik niet"]].map((b) => `<button class="btn" data-bron="${b[0]}">${b[1]}</button>`).join("")}</div>
         </details>
         <details class="nl-vak"><summary>🗺️ Mijn bouwplan</summary><div id="nl-plan"></div></details>
         <div class="nl-klok"><div><b id="nl-tijd">–</b><small id="nl-fase"></small></div><div class="nl-klokknop"><button class="btn" id="nl-start">Start</button><button class="btn" id="nl-reset" aria-label="Klok terugzetten">↺</button></div></div>

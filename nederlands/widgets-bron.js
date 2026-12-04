@@ -1,4 +1,4 @@
-// Interactieve onderdelen, deel 4: gedocumenteerd schrijven (bronnenbank, bronnenquiz en de feitkiezer voor het schrijfplan).
+// Interactieve onderdelen, deel 4: gedocumenteerd schrijven (bronnenbank met aantekeningen voor de toets, bronnenquiz en de feitkiezer voor het schrijfplan).
 (function () {
   "use strict";
   const N = TW.NED, h = N.h, esc = TW.esc, shuffle = TW.shuffle;
@@ -36,15 +36,15 @@
   // ======================================================================
   TW.widget("bronnenbank", {
     titel: "Bronnenbank", icoon: "📚",
-    uitleg: "De tien artikelen uit je aantekeningen, met feiten en deskundigen. Bekijk per bron hoe je iets netjes aanhaalt, kies feiten bij een argument en maak je bronnenlijst.",
+    uitleg: "De tien artikelen uit je aantekeningen, met feiten en deskundigen. Bekijk per bron hoe je iets netjes aanhaalt, kies feiten bij een argument en maak je aantekeningen voor de toets: daar heb je de artikelen niet bij je.",
     maak(el, api) {
       let tab = h.lees("bb:tab", "bronnen"), thema = "alle", argId = h.lees("bb:arg", "v1");
       const open = new Set(), toon = new Set();
       function kader() {
         el.innerHTML = `<div class="note let"><b>Let op</b> ${esc(N.BRON_LET)}</div>
-          <div class="keuze">${[["bronnen", "Bronnen"], ["argument", "Bij een argument"], ["lijst", "Bronnenlijst"]].map((t) => `<button class="btn ${tab === t[0] ? "aan" : ""}" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div><div class="nl-lijf"></div>`;
+          <div class="keuze">${[["bronnen", "Bronnen"], ["argument", "Bij een argument"], ["aant", "Aantekeningen"], ["lijst", "Bronnenlijst"]].map((t) => `<button class="btn ${tab === t[0] ? "aan" : ""}" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div><div class="nl-lijf"></div>`;
         el.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { tab = b.dataset.tab; h.schrijf("bb:tab", tab); kader(); }));
-        ({ bronnen, argument, lijst })[tab](el.querySelector(".nl-lijf"));
+        ({ bronnen, argument, aant, lijst })[tab](el.querySelector(".nl-lijf"));
       }
 
       function bronnen(w) {
@@ -82,6 +82,34 @@
           <p class="meta">Je keuzes verschijnen ook in je schrijfplan bij dit argument.</p>`;
         w.querySelector("#nl-arg").onchange = (e) => { argId = e.target.value; h.schrijf("bb:arg", argId); argument(w); };
         N.feitKiezer(w.querySelector("#nl-kiezer"), argId, voorstel, () => { const k = h.lees("feitkeus", {}); if (Object.values(k).flat().length >= 3) api.klaar(); });
+      }
+
+      // Aantekeningen: wat je hebt gekozen, per bron bij elkaar. Op de toets heb je alleen dit bij je.
+      function aant(w) {
+        let overhoor = false; const zien = new Set();
+        function teken() {
+          const ids = [...new Set(Object.values(h.lees("feitkeus", {})).flat())].filter((id) => N.item(id));
+          const rij = N.BRONNEN.filter((b) => ids.some((id) => N.item(id).b.nr === b.nr)).sort((a, b) => a.auteur.localeCompare(b.auteur, "nl") || a.jaar - b.jaar);
+          const kop = (b) => `${b.kort} ${b.jaar}${b.krant ? ", " + b.krant : ""}`;
+          if (!ids.length) {
+            w.innerHTML = `<p>Op de toets heb je de artikelen niet bij je, alleen een paar aantekeningen. Kies eerst welke feiten je wilt gebruiken: dan staan ze hier per bron bij elkaar.</p><button class="btn big" id="nl-naar">Kies feiten bij een argument</button>`;
+            w.querySelector("#nl-naar").onclick = () => { tab = "argument"; h.schrijf("bb:tab", tab); kader(); };
+            return;
+          }
+          w.innerHTML = `<p class="meta">Op de toets heb je de artikelen niet bij je, alleen een paar aantekeningen. Dit heb je gekozen: ${ids.length} ${ids.length === 1 ? "punt" : "punten"} uit ${rij.length} ${rij.length === 1 ? "bron" : "bronnen"}.</p>
+            ${ids.length > 8 ? `<div class="note let"><b>Let op</b> Dat is veel voor een paar aantekeningen. Houd per argument het sterkste feit over.</div>` : ""}
+            <div class="keuze"><button class="btn ${!overhoor ? "aan" : ""}" data-oh="0">Lezen</button><button class="btn ${overhoor ? "aan" : ""}" data-oh="1">Overhoor mezelf</button></div>
+            ${overhoor ? `<p class="meta">Uit welke bron komt het feit? Bedenk auteur en jaar en tik dan op de regel.</p>${ids.map((id) => `<button class="nl-feit ${zien.has(id) ? "aan" : ""}" data-zie="${id}" aria-expanded="${zien.has(id)}"><span>${esc(itemTekst(id))}</span><em>${zien.has(id) ? esc(N.verwijsHaakjes(N.item(id).b)) : "Welke auteur, welk jaar?"}</em></button>`).join("")}`
+              : `<div class="nl-bronlijst nl-aant">${rij.map((b) => `<b>${esc(kop(b))}</b>${ids.filter((id) => N.item(id).b.nr === b.nr).map((id) => `<p>${esc(itemTekst(id))}</p>`).join("")}`).join("")}</div>
+            <button class="btn big" id="nl-kop">Kopieer aantekeningen</button>
+            <div class="note tip"><b>Tip</b> Neem dit met de hand over, zo kort als het kan: auteur, jaar, het getal of de naam en een paar steekwoorden. Bijvoorbeeld: Demkes 2020: 173 kledingstukken, 40 per jaar weg. De zin maak je op de toets zelf.</div>`}
+            <p class="meta">Andere feiten? Pas je keuze aan bij 'Bij een argument' of in je schrijfplan.</p>`;
+          w.querySelectorAll("[data-oh]").forEach((b) => (b.onclick = () => { overhoor = b.dataset.oh === "1"; zien.clear(); teken(); }));
+          w.querySelectorAll("[data-zie]").forEach((b) => (b.onclick = () => { const id = b.dataset.zie; if (zien.has(id)) zien.delete(id); else zien.add(id); teken(); }));
+          const k = w.querySelector("#nl-kop");
+          if (k) k.onclick = (e) => h.kopieer("Aantekeningen\n" + rij.map((b) => kop(b) + "\n" + ids.filter((id) => N.item(id).b.nr === b.nr).map((id) => "- " + itemTekst(id)).join("\n")).join("\n"), e.target);
+        }
+        teken();
       }
 
       function lijst(w) {
