@@ -7,7 +7,7 @@
     { id: "wiskunde-b", bouw: true, pad: "wiskunde-b/", kort: "Wiskunde B", regel: "H9 afstanden en hoeken + H10 functies bewerken + H11 differentiëren", icoon: "📐", kleur: "#0e7490" },
     { id: "biologie", pad: "../toetsweek-biologie/", kort: "Biologie", regel: "Th. 9 DNA + Th. 11 transport + Th. 3 erfelijkheid (5 t/m 7)", icoon: "🧬", kleur: "#1f8a5b" },
     { id: "scheikunde", pad: "../toetsweek-scheikunde/", kort: "Scheikunde", regel: "H10 redox + H13 groene chemie en industrie", icoon: "⚗️", kleur: "#7c3aed" },
-    { id: "nlt", bouw: true, pad: "nlt/", kort: "NLT", regel: "de bodem leeft", icoon: "🌱", kleur: "#8a5a17" },
+    { id: "nlt", pad: "nlt/", kort: "NLT", regel: "de bodem leeft", icoon: "🌱", kleur: "#8a5a17" },
     { id: "kunst", pad: "kunst/", kort: "Kunst algemeen", regel: "romantiek en realisme + kunstanalyse", icoon: "🎨", kleur: "#be185d" },
     { id: "nederlands-ff", bouw: true, pad: "nederlands/", kort: "Nederlands", regel: "betoog of beschouwing: fast fashion (met bronnen)", icoon: "✍️", kleur: "#d9480f" },
     { id: "engels", pad: "../toetsweek-engels/", kort: "Engels", regel: "schrijftoets", icoon: "🇬🇧", kleur: "#c0263b" }

@@ -1,0 +1,102 @@
+/* Eigen stijl van NLT "De bodem leeft" (bovenop core.css): bodemkleuren, pijlen en widgets. */
+:root {
+  --h-o: #6b4a2b; --h-a: #3f3227; --h-e: #d9d3c4; --h-bh: #2e2219; --h-bs: #a8642b; --h-c: #e9cf8e; --h-r: #8d8f94;
+  --veen: #4a3523; --klei: #9aa6a8; --loss: #d9b97a; --brik: #b0734a; --eerd: #2f2a24; --zand: #ecd6a0;
+  --lucht2: #e6f2fa; --water: #8cc4e6; --water-d: #3f86b8; --plant: #4f9a45; --plant-l: #9ccc72; --alg: #6fa83a;
+  --zon2: #f2b300; --korrel: #f6f1e7; --ijzer: #b4521f; --humus: #2b2118;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --h-o: #7a5a3a; --h-a: #4d4034; --h-e: #a9a397; --h-bh: #241a13; --h-bs: #a2602c; --h-c: #b9a26a; --h-r: #6e7075;
+    --veen: #5a4330; --klei: #707b7d; --loss: #a88e58; --brik: #95603c; --eerd: #26221d; --zand: #b6a271;
+    --lucht2: #1b2a37; --water: #2f6a92; --water-d: #1f5378; --plant: #4b8c42; --plant-l: #6f9a50; --alg: #5c8f2f;
+    --zon2: #e0a800; --korrel: #d8cfbd; --ijzer: #c4682f; --humus: #1d1610;
+  }
+}
+
+/* vlakken in figuren */
+.fig .ho { fill: var(--h-o); } .fig .ha { fill: var(--h-a); } .fig .he { fill: var(--h-e); } .fig .hbh { fill: var(--h-bh); }
+.fig .hbs { fill: var(--h-bs); } .fig .hc { fill: var(--h-c); } .fig .hr { fill: var(--h-r); }
+.fig .veen { fill: var(--veen); } .fig .klei { fill: var(--klei); } .fig .loss { fill: var(--loss); } .fig .brik { fill: var(--brik); }
+.fig .eerd { fill: var(--eerd); } .fig .zand { fill: var(--zand); } .fig .lucht { fill: var(--lucht2); }
+.fig .water { fill: var(--water); } .fig .waterd { fill: var(--water-d); } .fig .plant { fill: var(--plant); } .fig .plantl { fill: var(--plant-l); }
+.fig .alg { fill: var(--alg); } .fig .korrel { fill: var(--korrel); } .fig .zon { fill: var(--zon2); } .fig .ijzer { fill: var(--ijzer); } .fig .humus { fill: var(--humus); }
+.fig .kaart { fill: var(--card); } .fig .grijs { fill: var(--line); } .fig .acc { fill: var(--accent); } .fig .accz { fill: var(--accent-soft); }
+.fig .rood { fill: var(--bad); } .fig .groen { fill: var(--good); } .fig .oranje { fill: var(--oranje); }
+.fig .rand { stroke: var(--text); stroke-width: 1; stroke-opacity: .5; }
+.fig .kader { fill: var(--card); stroke: var(--muted); stroke-width: 1.2; }
+.fig .kader.a { stroke: var(--accent); stroke-width: 1.8; }
+.fig .kader.g { stroke: var(--good); stroke-width: 1.8; }
+.fig .kader.r { stroke: var(--bad); stroke-width: 1.8; }
+.fig .kader.o { stroke: var(--oranje); stroke-width: 1.8; }
+.fig .wortel { stroke: var(--h-o); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .stam { fill: var(--h-o); }
+/* pijlen: kleur via currentColor */
+.fig .pijl line, .fig .pijl path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .pijl polygon { fill: currentColor; stroke: none; }
+.fig .pijl.dik line, .fig .pijl.dik path { stroke-width: 3.2; }
+.fig .pijl.fijn line, .fig .pijl.fijn path { stroke-width: 1.3; }
+.fig .pijl.stippel line, .fig .pijl.stippel path { stroke-dasharray: 4 3; }
+.fig .c-r { color: var(--bad); } .fig .c-a { color: var(--accent); } .fig .c-o { color: var(--oranje); } .fig .c-g { color: var(--good); }
+.fig .c-m { color: var(--muted); } .fig .c-t { color: var(--text); } .fig .c-w { color: var(--water-d); } .fig .c-z { color: var(--zon2); }
+/* tekst */
+.fig text.h { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.fig text.wit { fill: #fff; } .fig text.m { fill: var(--muted); } .fig text.kk { font-size: 9.5px; }
+.fig .nrc { fill: var(--text); stroke: var(--card); stroke-width: 1.5; } .fig text.nrt { fill: var(--card); font-size: 11px; font-weight: 700; }
+.fig .tik { cursor: pointer; }
+.fig .sel { stroke: var(--accent); stroke-width: 3.5; stroke-opacity: 1; }
+.fig .goedrand { stroke: var(--good); stroke-width: 3.5; }
+.fig .foutrand { stroke: var(--bad); stroke-width: 3.5; }
+.fig .zacht { opacity: .35; }
+/* animatie (staat stil bij prefers-reduced-motion via core.css) */
+.fig .zak { animation: nlt-zak 2.4s linear infinite; }
+.fig .zak.z2 { animation-delay: .8s; } .fig .zak.z3 { animation-delay: 1.6s; }
+@keyframes nlt-zak { from { transform: translateY(-6px); opacity: 0; } 25% { opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+
+/* widgets */
+.tw-w .opdr { border: 1.5px dashed var(--accent); border-radius: 12px; padding: 10px 12px; margin: 12px 0; }
+.tw-w .opdr > b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+.tw-w .opdr p { margin: 4px 0 8px; }
+.tw-w .fbk { min-height: 6px; font-size: 15px; margin-top: 8px; }
+.tw-w .fbk.ok { color: var(--good); font-weight: 600; } .tw-w .fbk.nok { color: var(--bad); font-weight: 600; }
+.tw-w .stand { font-size: 15px; font-weight: 600; color: var(--muted); margin: 6px 0; }
+.tw-w .opties { display: grid; gap: 8px; margin: 8px 0; }
+.tw-w .opties.twee { grid-template-columns: 1fr 1fr; }
+.tw-w .opties .btn { text-align: left; font-weight: 500; min-height: 44px; }
+.tw-w .opties .btn.goed, .tw-w .chips .btn.goed { border-color: var(--good); background: var(--good-soft); }
+.tw-w .opties .btn.fout, .tw-w .chips .btn.fout { border-color: var(--bad); background: var(--bad-soft); }
+.tw-w .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.tw-w .chips .btn { min-height: 44px; font-size: 15px; padding: 8px 12px; }
+.tw-w .chips .btn[disabled] { opacity: .35; }
+.tw-w .bakken { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0; }
+.tw-w .bakken .btn { min-height: 56px; padding: 6px 2px; font-size: 13px; line-height: 1.2; text-align: center; }
+.tw-w .bakken .btn small { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+.tw-w .korrel { text-align: center; margin: 10px 0; }
+.tw-w .korrel .groot { display: block; }
+.tw-w .lagen { display: grid; gap: 8px; margin: 8px 0; }
+.tw-w .laag { display: flex; align-items: center; gap: 10px; text-align: left; min-height: 48px; font-weight: 500; font-size: 15px; }
+.tw-w .laag i { flex: none; width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); }
+.tw-w .laag[disabled] { opacity: .35; }
+.tw-w .keten { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-height: 48px; padding: 8px; border: 1.5px solid var(--line); border-radius: 12px; margin: 8px 0; font-weight: 600; }
+.tw-w .keten .pl { color: var(--accent); font-weight: 800; }
+.tw-w .keten .leeg { color: var(--muted); font-weight: 400; }
+.tw-w .vraagja { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.tw-w .vraagja .btn { min-height: 48px; }
+.tw-w .pad { margin: 8px 0; padding-left: 18px; font-size: 15px; }
+.tw-w .pad li { margin: 4px 0; }
+.tw-w .pad li.ok { color: var(--good); }
+.tw-w .meters { display: grid; gap: 6px; margin: 10px 0; }
+.tw-w .meter { display: grid; grid-template-columns: 104px 1fr 64px; gap: 8px; align-items: center; font-size: 14px; }
+.tw-w .meter i { display: block; height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.tw-w .meter i b { display: block; height: 100%; border-radius: 99px; background: var(--accent); transition: width .25s; }
+.tw-w .meter.rood i b { background: var(--bad); } .tw-w .meter.groen i b { background: var(--good); } .tw-w .meter.oranje i b { background: var(--oranje); }
+.tw-w .meter span:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tw-w .klein { font-size: 13px; color: var(--muted); }
+.tw-w .rij { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.tw-w .rij .btn { min-height: 44px; }
+.tw-w .btn.aan { background: var(--accent); border-color: var(--accent); color: var(--op-accent, #fff); }
+.tw-w svg.fig { touch-action: manipulation; }
+.tw-w .schud { animation: nlt-schud .3s; }
+@keyframes nlt-schud { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.tw-w .bakken .btn.goed, .tw-w .bakken .btn.fout { opacity: 1; border-width: 2px; }
+.tw-w .bakken .btn.goed { border-color: var(--good); background: var(--good-soft); } .tw-w .bakken .btn.fout { border-color: var(--bad); background: var(--bad-soft); }
