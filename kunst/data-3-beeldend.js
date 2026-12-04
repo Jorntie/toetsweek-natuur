@@ -163,6 +163,7 @@ TW.hoofdstuk({
           "Werkelijkheid: het schilderij is geen weergave van één plek op één moment, maar meer een samenvoeging van plekken en momenten.",
           "Context: Van Gogh verblijft in 1889-1890 in een inrichting in Saint-Rémy, in Zuid-Frankrijk. De doeken uit die tijd zitten vol gedrevenheid; schilderen helpt hem zich staande te houden tegen zijn ziekte."
         ] } },
+        { let: "In de les: Van Gogh schildert De sterrennacht tijdens zijn laatste dagen in een inrichting in Zuid-Frankrijk. Preciezer: hij verbleef in 1889-1890 in de inrichting in Saint-Rémy en stierf pas later in 1890, in Auvers-sur-Oise bij Parijs. Ken allebei." },
         { fig: "aplat", bij: "Westerse diepte tegenover Japanse vlakheid: contour en effen kleurvlak." },
         { tip: "Herken japonisme aan: contourlijnen, platte kleurvlakken, ongewone (vaak hoge of lage) standpunten, afsnijding door het kader en weinig, heldere kleuren." },
         { let: "Van Gogh is geen 'gewone' impressionist: zijn toets is expressief en zijn kleuren zijn niet bedoeld om het licht objectief vast te leggen, maar om gevoel uit te drukken." }
@@ -212,6 +213,7 @@ TW.hoofdstuk({
       kern: [
         { kop: "Jan Toorop: het moment in stipjes" },
         "**Jan Toorop** schildert in 1900 een portret van **Marie Jeanette de Lange**. Het dagelijkse 'moment' zie je duidelijk: ze zit gewoon te lezen en **poseert niet**.",
+        { let: "In de les heet het model Marie Jeanette Lange. Haar naam is voluit Marie Jeanette de Lange; beide schrijfwijzen gaan over hetzelfde portret." },
         "Van dichtbij zie je dat Toorop allemaal **kleine puntjes** kleur gebruikt. Van een afstand mengen die in je oog tot één kleur. Die techniek heet [[pointillisme]].",
         { fig: "apunt", bij: "Pointillisme: de kleuren mengen niet op het palet, maar in je oog." },
         { kop: "Leren buiten de academie" },

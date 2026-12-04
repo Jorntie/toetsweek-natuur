@@ -12,6 +12,7 @@ TW.hoofdstuk({
         { kop: "Victor Hugo en Hernani" },
         "**Victor Hugo** vervangt de vaak sprookjesachtige setting van het romantische theater door een **stedelijk decor**. De onschuldigen worden aan het eind **niet meer gered door iets bovennatuurlijks**.",
         "Niet iedereen is blij met die vernieuwingen. Hugo's **Hernani** (1830) speelt zich af aan een verzonnen middeleeuws Spaans hof. Het stuk leidt tot **opstootjes in het publiek** en zeer negatieve recensies. Toch komen er veel mensen kijken. Bij een latere opvoering (1877) speelt superster **Sarah Bernhardt** de vrouwelijke hoofdrol.",
+        { let: "In de les lijkt het alsof Sarah Bernhardt bij de roerige première van 1830 meespeelde. Preciezer: zij speelde de rol pas bij de heropvoering van 1877. Voor de toets: Hernani (1830) gaf opstootjes, en Bernhardt is de superster die de vrouwelijke hoofdrol speelde." },
         { kop: "Melodrama: het lichtere vermaak" },
         "Het lichtere vermaak bloeit. De **nieuwe rijken** komen massaal naar de populaire theaters voor het [[melodrama]]: een dramatisch verhaal waarin, na veel spanning en sensatie, **het goede het kwade overwint**.",
         "De scènes zitten vol **geweld en sentiment** en worden ondersteund door overdadige decors, dans, muziek en grote **theatereffecten**: orkanen, branden of vulkaanuitbarstingen.",

@@ -18,6 +18,7 @@ TW.hoofdstuk({
         { fig: "apalais", bij: "Het Crystal Palace was opgebouwd uit steeds dezelfde vakken: ideaal voor fabrieksonderdelen." },
         "De standaardonderdelen worden in de fabriek in **massaproductie** gemaakt en op de bouwplaats alleen nog in elkaar gezet. Daardoor staat het gebouw er in **ongeveer 9 maanden**.",
         { tabel: { kop: ["Crystal Palace in getallen", ""], rijen: [["lengte", "± 563 meter"], ["gietijzeren kolommen", "3.300"], ["ijzeren balken", "2.224"], ["glazen panelen", "± 300.000"], ["bouwtijd", "± 9 maanden"], ["bezoekers", "meer dan 6 miljoen"], ["exposanten", "bijna 14.000"]] } },
+        { let: "In de les: het Crystal Palace is 563 meter lang en 263 meter breed, 36 meter hoog, met een oppervlakte van 70.000 m^{2}. Preciezer: de breedte was ongeveer 124 meter (563 × 263 past ook niet bij 70.000 m^{2}). Vraagt de toets naar de maten, noem dan de getallen uit de les." },
         { kop: "Betekenis" },
         "Het succes overtreft alle verwachtingen. Het Crystal Palace wordt een inspiratiebron voor de architectuur van de 20e eeuw: het eerste voorbeeld van [[functionele architectuur]] en een monument voor de industrialisatie. Het gebouw is later verplaatst en brandde in **1936** af.",
         { ezel: "Paxton bouwde Palace: een Paleis van kassenglas." },
@@ -122,6 +123,7 @@ TW.hoofdstuk({
       id: "bouw-3", nr: "2.3", titel: "Arts-and-crafts en jugendstil",
       kern: [
         "Niet iedereen is blij met de machine. De Engelsman **William Morris** gruwt van massaproductie en zet de [[arts-and-craftsbeweging]] op om ambachtelijk handwerk weer te waarderen. Dat gebeurt in de tweede helft van de 19e eeuw.",
+        { let: "In de les: Morris gruwt 'aan het begin van de 19e eeuw' van massaproductie. Preciezer: Morris leefde van 1834 tot 1896, dus de arts-and-craftsbeweging hoort bij de tweede helft van de 19e eeuw. Ken allebei." },
         "De grootste inspiratiebronnen zijn de **natuur en de middeleeuwen**: typisch romantisch dus.",
         "Ze ontwerpen meubels, huizen, stoffen en glas-in-lood, met het **ambacht** centraal. De beweging wordt een **leef- en werkgemeenschap**. Meubelmakers, drukkers en stoffeerders blijven **de baas over de machine**: ze kiezen zelf wanneer ze die gebruiken.",
         "De beweging steunt het opkomende **socialisme**: goede leef- en werkomstandigheden en een goed inkomen. Ze wil mooie, handgemaakte producten die voor **iedereen** bereikbaar zijn, omdat een mooie leefomgeving de arbeider zou 'verheffen'.",
