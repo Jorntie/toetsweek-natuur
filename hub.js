@@ -4,7 +4,7 @@
   // "regel" is de tekst zoals die in de planner staat.
   // bouw: true = dit vak wordt nog gemaakt: zichtbaar in de lijst, nog niet aan te tikken.
   const VAKKEN = [
-    { id: "wiskunde-b", bouw: true, pad: "wiskunde-b/", kort: "Wiskunde B", regel: "H9 afstanden en hoeken + H10 functies bewerken + H11 differentiëren", icoon: "📐", kleur: "#0e7490" },
+    { id: "wiskunde-b", pad: "wiskunde-b/", kort: "Wiskunde B", regel: "H9 afstanden en hoeken + H10 functies bewerken + H11 differentiëren", icoon: "📐", kleur: "#0e7490" },
     { id: "biologie", pad: "../toetsweek-biologie/", kort: "Biologie", regel: "Th. 9 DNA + Th. 11 transport + Th. 3 erfelijkheid (5 t/m 7)", icoon: "🧬", kleur: "#1f8a5b" },
     { id: "scheikunde", pad: "../toetsweek-scheikunde/", kort: "Scheikunde", regel: "H10 redox + H13 groene chemie en industrie", icoon: "⚗️", kleur: "#7c3aed" },
     { id: "nlt", pad: "nlt/", kort: "NLT", regel: "de bodem leeft", icoon: "🌱", kleur: "#8a5a17" },

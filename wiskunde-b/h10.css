@@ -1,0 +1,44 @@
+/* H10 Functies bewerken: eigen stijl (bovenop ../core.css). Alle kleuren via CSS-variabelen. */
+
+/* figuren */
+.fig .h10-dun { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.fig .h10-asym { stroke: var(--oranje); stroke-width: 1.4; stroke-dasharray: 6 4; fill: none; }
+.fig .h10-pijl { stroke: var(--oranje); stroke-width: 1.8; }
+.fig .h10-pijlkop { fill: var(--oranje); }
+.fig .h10-kader { fill: none; stroke: var(--line); stroke-width: 1; }
+.fig .h10-schakel { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+.fig .h10-doel { stroke: var(--oranje); stroke-width: 3.5; stroke-dasharray: 7 5; fill: none; }
+.fig .h10-zet { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; }
+.fig .h10-goedlijn { stroke: var(--good); stroke-width: 2.2; stroke-dasharray: 3 3; }
+.fig .h10-raak { fill: var(--accent); fill-opacity: 0; touch-action: none; }
+.fig .h10-uit { display: none; }
+.fig .h10-doelpunt { fill: var(--oranje); stroke: var(--card); stroke-width: 2.5; }
+
+.fig text.h10-h { paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+
+/* widgets */
+.h10-opd { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; }
+.h10-opd p { margin: 4px 0 0; }
+.h10-lab { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .4px; }
+.h10-form { font-size: 1.1rem; margin: 8px 0; overflow-wrap: anywhere; }
+.h10-meta { color: var(--muted); font-weight: 400; font-size: 14px; }
+.h10-lees { color: var(--muted); font-size: 15px; margin: 6px 0; }
+.h10-knoppen { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.h10-knoppen .btn { flex: 1 1 140px; min-height: 44px; }
+.h10-fb { border-radius: 12px; margin: 8px 0; }
+.h10-fb.ok, .h10-fb.nok { padding: 10px 12px; }
+.h10-fb.ok { background: var(--good-soft); border-left: 4px solid var(--good); }
+.h10-fb.nok { background: var(--bad-soft); border-left: 4px solid var(--bad); }
+
+/* ketting */
+.h10-ketting { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px; border: 1.5px dashed var(--line); border-radius: 12px; min-height: 60px; }
+.h10-x { font-weight: 800; font-size: 1.2rem; padding: 0 4px; }
+.h10-pijltje { color: var(--muted); font-weight: 700; }
+.h10-schakel-t { background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+.h10-leeg { border: 1.5px dashed var(--muted); border-radius: 10px; padding: 6px 12px; color: var(--muted); }
+.h10-tegels { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin: 10px 0; }
+.h10-tegel { min-height: 48px; font-size: 1.05rem; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .h10-schakel-t { animation: h10-in .18s ease-out; }
+  @keyframes h10-in { from { transform: scale(.85); opacity: .3; } to { transform: none; opacity: 1; } }
+}

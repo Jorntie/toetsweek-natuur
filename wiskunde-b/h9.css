@@ -1,0 +1,57 @@
+/* H9 Afstanden en hoeken: eigen stijl (bovenop ../core.css). Alle klassen beginnen met h9-; kleuren via CSS-variabelen. */
+
+/* opdrachtblok */
+.h9-taak { border: 1.5px dashed var(--accent); border-radius: 12px; padding: 10px 12px; margin: 12px 0; }
+.h9-taak p { margin: 6px 0; }
+.h9-lab { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+.h9-tfig { margin: 6px 0; }
+.h9-fb { border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 15px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.h9-fb:empty { display: none; }
+.h9-fb.ok { border-color: var(--good); background: var(--good-soft); }
+.h9-fb.nok { border-color: var(--bad); background: var(--bad-soft); }
+.h9-veld { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; font-size: 15px; }
+.h9-vin { display: flex; align-items: center; gap: 6px; flex: none; }
+.h9-vin em { font-style: normal; color: var(--muted); font-weight: 600; }
+.tw-w .h9-veld input { width: 104px; min-height: 44px; text-align: right; font: inherit; color: var(--text); background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.tw-w .h9-veld input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.tw-w .h9-veld input.h9-ok { border-color: var(--good); background: var(--good-soft); }
+.tw-w .h9-veld input.h9-nok { border-color: var(--bad); background: var(--bad-soft); }
+.h9-stap { margin: 8px 0; padding-left: 22px; font-size: 15px; }
+.h9-stap li { margin: 3px 0; }
+
+/* raakvlakken van minstens 40 px */
+.tw-w .h9-taak .btn, .tw-w .keuze .btn { min-height: 44px; }
+.tw-w .schuif input[type=range] { height: 40px; }
+
+/* slepen in svg */
+.fig.h9-sleep { touch-action: none; user-select: none; -webkit-user-select: none; }
+.fig .h9-greephit { fill: var(--accent); fill-opacity: 0; cursor: grab; }
+.fig .h9-greephit:active { fill-opacity: .12; }
+.fig .greep { pointer-events: none; }
+
+/* tikbare zijden */
+.fig .h9-hit { stroke: transparent; stroke-width: 32; stroke-linecap: round; cursor: pointer; pointer-events: stroke; fill: none; }
+.fig .h9-zij { stroke: transparent; stroke-width: 6; stroke-linecap: round; }
+.fig .h9-zij.h9-goed { stroke: var(--good); }
+.fig .h9-zij.h9-fout { stroke: var(--bad); }
+
+/* tabellen en metingen */
+.h9-vt { table-layout: fixed; }
+.h9-vt th, .h9-vt td { text-align: center; padding: 6px 2px; font-size: 13.5px; }
+.h9-vt td:first-child, .h9-vt th:first-child { text-align: left; color: var(--muted); }
+.h9-cos { font-size: 14px; margin: 8px 0 4px; }
+.h9-ratio { font-size: 15px; line-height: 1.5; }
+.tw-w .h9-lees { font-size: 15px; line-height: 1.5; overflow-x: auto; }
+
+/* keuzeknoppen van de regel-trainer */
+.h9-kz { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+.h9-kz .btn { min-height: 46px; padding: 8px 6px; font-size: 14.5px; }
+.h9-kz .btn:last-child { grid-column: 1 / -1; }
+.tw-w .btn.h9-bgoed { border-color: var(--good); background: var(--good-soft); color: var(--text); opacity: 1; }
+.tw-w .btn.h9-bfout { border-color: var(--bad); background: var(--bad-soft); color: var(--text); opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .h9-fb { transition: background-color .2s; }
+}
+
+.tw-w .h9-taak [hidden], .tw-w .h9-ratio[hidden] { display: none !important; }
