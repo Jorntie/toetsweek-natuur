@@ -1,0 +1,67 @@
+/* b.css: stijl voor de tweede helft (fotografie en film, muziek/dans/drama, kunstanalyse). Alle klassen beginnen met .kb-. */
+
+/* ---------- SVG-onderdelen ---------- */
+.fig .kb-vorm { fill: var(--accent); fill-opacity: .3; stroke: var(--accent); stroke-width: 1.5; }
+.fig .kb-vorm2 { fill: var(--muted); fill-opacity: .22; stroke: var(--muted); stroke-width: 1.2; }
+.fig .kb-lijn { stroke-width: 2; stroke-linecap: round; }
+.fig .kb-cam { fill: var(--oranje); stroke: var(--oranje); stroke-width: 1; }
+.fig .kb-lamp { fill: var(--geel); stroke: var(--oranje); stroke-width: 1.5; }
+.fig .kb-wand { fill: var(--accent); fill-opacity: .07; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 7 5; }
+.fig .kb-spiegel { fill: var(--turq); fill-opacity: .35; stroke: var(--muted); stroke-width: 1; }
+.fig .kb-stof { fill: var(--accent); fill-opacity: .18; stroke: var(--accent); stroke-width: 2; }
+.fig .kb-straal1 { fill: var(--oranje); fill-opacity: .4; }
+.fig .kb-straal2 { fill: var(--turq); fill-opacity: .5; }
+.fig .kb-straal3 { fill: var(--accent); fill-opacity: .4; }
+
+/* ---------- tijdlijn ---------- */
+.kb-tijd { position: relative; margin: 4px 0; padding-left: 6px; }
+.kb-tijd::before { content: ""; position: absolute; left: 47px; top: 6px; bottom: 6px; width: 2px; background: var(--accent); opacity: .5; }
+.kb-tijd-rij { display: grid; grid-template-columns: 82px 1fr; gap: 10px; align-items: start; margin: 0 0 10px; }
+.kb-jaar { position: relative; z-index: 1; justify-self: start; background: var(--accent); color: var(--op-accent, #fff); font-weight: 700; font-size: 13px; line-height: 1.2; padding: 4px 6px; border-radius: 8px; text-align: center; min-width: 50px; max-width: 82px; }
+.kb-tijd-tekst { font-size: 15px; line-height: 1.4; }
+
+/* ---------- kaarten en schema ---------- */
+.kb-kaarten { display: grid; gap: 8px; }
+.kb-kaart { border: 1.5px solid var(--line); border-left: 5px solid var(--accent); border-radius: 12px; padding: 10px 12px; background: var(--card); }
+.kb-kaart.kb-k1 { border-left-color: var(--oranje); }
+.kb-kaart.kb-k2 { border-left-color: var(--good); }
+.kb-kaart p { margin: 4px 0 0; font-size: 15px; line-height: 1.4; }
+.kb-schema { display: grid; gap: 8px; }
+.kb-stap { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: start; background: var(--accent-soft); border-radius: 12px; padding: 10px; }
+.kb-stap p { margin: 3px 0 0; font-size: 15px; line-height: 1.4; }
+.kb-nr { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--op-accent, #fff); font-weight: 800; }
+
+/* ---------- widgets ---------- */
+.kb-kop { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.kb-werk { background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; margin: 8px 0 12px; font-size: 15px; line-height: 1.45; }
+.kb-werk b { display: block; margin-bottom: 2px; }
+.kb-uitspraak { font-size: 17px; line-height: 1.45; font-weight: 600; margin: 10px 0; padding: 12px; border: 1.5px dashed var(--accent); border-radius: 12px; }
+.kb-vraag { font-size: 14px; color: var(--muted); margin: 12px 0 4px; }
+.kb-knoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kb-knoppen.kb-een { grid-template-columns: 1fr; }
+.kb-knoppen.kb-drie { grid-template-columns: 1fr 1fr 1fr; }
+.kb-knop { min-height: 48px; font: inherit; font-size: 15px; line-height: 1.25; color: var(--text); background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; cursor: pointer; text-align: center; touch-action: manipulation; }
+.kb-knop:disabled { cursor: default; opacity: 1; color: var(--text); }
+.kb-knop.goed { border-color: var(--good); background: var(--good-soft); }
+.kb-knop.fout { border-color: var(--bad); background: var(--bad-soft); }
+.kb-knop.aan { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.kb-knop small { display: block; color: var(--muted); font-size: 12px; }
+.kb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.kb-tabs .kb-knop { flex: 1 1 30%; min-height: 44px; }
+.kb-plaat { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 6px; margin: 8px 0; }
+.kb-plaat .fig { max-width: 300px; }
+.kb-score { font-size: 34px; font-weight: 800; text-align: center; margin: 10px 0 0; }
+.kb-score-sub { text-align: center; color: var(--muted); margin: 2px 0 12px; }
+.kb-bakken { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.kb-bak { border: 2px dashed var(--line); border-radius: 12px; padding: 8px; min-height: 56px; font-size: 13px; }
+.kb-bak b { display: block; font-size: 14px; margin-bottom: 4px; }
+.kb-bak .kb-mini { display: block; padding: 4px 6px; margin: 4px 0; border-radius: 8px; background: var(--good-soft); font-size: 13px; line-height: 1.3; }
+.kb-stappen { display: flex; gap: 6px; margin: 6px 0 10px; }
+.kb-stappen span { flex: 1; text-align: center; font-size: 12px; padding: 4px 0; border-radius: 8px; background: var(--line); color: var(--muted); }
+.kb-stappen span.kb-gedaan { background: var(--good-soft); color: var(--text); }
+
+.kb-in { animation: kb-in .25s ease-out; }
+@keyframes kb-in { from { transform: translateY(6px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .kb-in { animation: none; }
+}

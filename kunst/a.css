@@ -1,0 +1,134 @@
+/* a.css: stijl voor de eerste helft van kunst (context, bouw, beeld). Alle klassen beginnen met .ka-. Kleuren via CSS-variabelen. */
+:root {
+  --ka-rom: var(--oranje);
+  --ka-rea: var(--accent);
+  --ka-imp: var(--good);
+}
+
+/* ---------- SVG-figuren ---------- */
+.fig .ka-rom { fill: var(--ka-rom); fill-opacity: .28; stroke: var(--ka-rom); stroke-width: 1.5; }
+.fig .ka-rea { fill: var(--ka-rea); fill-opacity: .24; stroke: var(--ka-rea); stroke-width: 1.5; }
+.fig .ka-imp { fill: var(--ka-imp); fill-opacity: .24; stroke: var(--ka-imp); stroke-width: 1.5; stroke-dasharray: 0; }
+.fig .ka-stip { fill: var(--text); }
+.fig .ka-veld { stroke: var(--good); stroke-width: 2; fill: none; opacity: .7; }
+.fig .ka-dak { fill: var(--bad); fill-opacity: .55; stroke: currentColor; stroke-width: 1; }
+.fig .ka-muur { fill: var(--muted); fill-opacity: .35; stroke: currentColor; stroke-width: 1; }
+.fig .ka-rook { fill: var(--muted); fill-opacity: .35; }
+.fig .ka-steen { fill: var(--muted); fill-opacity: .3; stroke: currentColor; stroke-width: 1.2; }
+.fig .ka-ijzer { stroke: currentColor; stroke-width: 2.5; }
+.fig .ka-ijzer2 { stroke: currentColor; stroke-width: .9; opacity: .75; }
+.fig .ka-ijzer3 { stroke: currentColor; stroke-width: 2; fill: none; }
+.fig .ka-raster2 { stroke: currentColor; stroke-width: .7; opacity: .6; }
+.fig .ka-glas { fill: var(--turq); fill-opacity: .35; }
+.fig .ka-glas2 { fill: var(--turq); fill-opacity: .3; stroke: currentColor; stroke-width: 1.3; }
+.fig .ka-kracht { stroke: var(--bad); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+.fig .ka-lijn { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+.fig .ka-lijn2 { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; }
+.fig .ka-blad { fill: var(--good); fill-opacity: .45; stroke: currentColor; stroke-width: 1.6; }
+.fig .ka-bloem { fill: var(--oranje); fill-opacity: .5; stroke: currentColor; stroke-width: 1.6; }
+.fig .ka-nr { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.fig .ka-vet { stroke: var(--text); stroke-width: 4; fill: none; stroke-linecap: round; }
+.fig .ka-inkt { stroke: var(--text); stroke-width: 5; fill: none; stroke-linecap: round; }
+.fig .ka-water { fill: var(--accent); fill-opacity: .55; }
+.fig .ka-papier { fill: var(--card); stroke: currentColor; stroke-width: 1.2; }
+.fig .ka-p2 { fill: color-mix(in srgb, var(--oranje) 30%, var(--card)); }
+.fig .ka-p3 { fill: color-mix(in srgb, var(--accent) 30%, var(--card)); }
+.fig .ka-kader { fill: var(--card); stroke: currentColor; stroke-width: 2; }
+.fig .ka-mens { fill: var(--accent); fill-opacity: .35; stroke: currentColor; stroke-width: 1.2; }
+.fig .ka-tafel { fill: var(--oranje); fill-opacity: .25; stroke: currentColor; stroke-width: 1.2; }
+.fig .ka-golf { fill: var(--accent); fill-opacity: .3; stroke: currentColor; stroke-width: 2.2; }
+.fig .ka-golf2 { fill: var(--accent); fill-opacity: .18; stroke: currentColor; stroke-width: 1.6; }
+.fig .ka-berg { fill: var(--muted); fill-opacity: .25; stroke: currentColor; stroke-width: 1.4; }
+.fig .ka-boot { stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+.fig .ka-d1 { fill: var(--bad); }
+.fig .ka-d2 { fill: var(--geel); }
+.fig .ka-d3 { fill: var(--oranje); }
+.fig .ka-mix { fill: color-mix(in srgb, var(--oranje) 75%, var(--geel)); }
+.fig .ka-licht { fill: var(--oranje); fill-opacity: .55; stroke: currentColor; stroke-width: .6; }
+.fig .ka-mid { fill: var(--oranje); fill-opacity: .3; stroke: currentColor; stroke-width: .6; }
+.fig .ka-donker { fill: var(--oranje); fill-opacity: .9; stroke: currentColor; stroke-width: .6; }
+.fig .ka-schaduw { fill: var(--muted); fill-opacity: .35; stroke: none; }
+.fig .ka-vlakplat { fill: var(--oranje); fill-opacity: .55; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+
+/* ---------- opgemaakte figuurblokken ---------- */
+.ka-twee { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ka-drie { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 520px) { .ka-drie { grid-template-columns: repeat(3, 1fr); } }
+.ka-kol { border-radius: 12px; padding: 10px; border-top: 5px solid var(--line); background: var(--card); border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ka-kol h4 { margin: 0; font-size: 15px; }
+.ka-kol small { color: var(--muted); font-size: 12px; }
+.ka-kol ul { margin: 6px 0 0; padding-left: 16px; font-size: 14px; }
+.ka-kol li { margin: 3px 0; }
+.ka-pijl { margin: 6px 0 0; font-weight: 700; font-size: 13px; }
+.ka-k-rom { border-top-color: var(--ka-rom); }
+.ka-k-rea { border-top-color: var(--ka-rea); }
+.ka-k-ac { border-top-color: var(--good); }
+.ka-k-js { border-top-color: var(--accent); }
+.ka-k-in { border-top-color: var(--muted); }
+.ka-keten { display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.ka-laag { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border-radius: 12px; background: var(--accent-soft); }
+.ka-laag > b { width: 100%; font-size: 14px; }
+.ka-duo { display: grid; grid-template-columns: 1fr 1fr; }
+.ka-tag { display: inline-block; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; font-size: 13px; }
+.ka-duo .ka-tag { border-radius: 10px; text-align: center; }
+.ka-t-rom { border-color: var(--ka-rom); border-width: 2px; }
+.ka-t-rea { border-color: var(--ka-rea); border-width: 2px; }
+.ka-neer { text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; }
+.ka-raster4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ka-raster4 > div { background: var(--accent-soft); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.ka-raster4 i { font-style: normal; font-size: 22px; }
+.ka-raster4 b { font-size: 14px; }
+.ka-raster4 span { font-size: 13px; color: var(--muted); }
+.ka-matrix { display: grid; grid-template-columns: 52px repeat(3, 1fr); gap: 4px; font-size: 12.5px; line-height: 1.3; }
+.ka-matrix > span, .ka-matrix > i { padding: 6px 5px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); }
+.ka-matrix > span:first-child { border: 0; background: none; }
+.ka-matrix > i { font-style: normal; font-weight: 700; color: var(--muted); background: none; border: 0; padding-left: 0; hyphens: manual; }
+.ka-h { padding: 6px 4px; border-radius: 8px; text-align: center; font-size: 12.5px; hyphens: manual; }
+.ka-h-rom { background: color-mix(in srgb, var(--ka-rom) 25%, var(--card)); }
+.ka-h-rea { background: color-mix(in srgb, var(--ka-rea) 22%, var(--card)); }
+.ka-h-imp { background: color-mix(in srgb, var(--ka-imp) 22%, var(--card)); }
+
+/* ---------- widgets ---------- */
+.ka-w svg { touch-action: none; user-select: none; -webkit-user-select: none; }
+.ka-kaart { background: var(--accent-soft); border-radius: 12px; padding: 12px; margin: 8px 0; }
+.ka-kaart b { display: block; font-size: 16px; }
+.ka-kaart small { color: var(--muted); }
+.ka-jaar { font-size: 1.5rem; font-weight: 800; color: var(--accent); text-align: center; margin: 4px 0; }
+.ka-stand { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin: 4px 0; }
+.ka-fijn { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 6px; margin: 6px 0; }
+.ka-fijn .btn { min-height: 44px; padding: 8px 4px; }
+.ka-ok { color: var(--good); font-weight: 700; }
+.ka-nok { color: var(--bad); font-weight: 700; }
+.ka-opties { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.ka-opties .btn { min-height: 48px; }
+.ka-opties .btn.goed { background: var(--good-soft); border-color: var(--good); }
+.ka-opties .btn.fout { background: var(--bad-soft); border-color: var(--bad); }
+.ka-werk { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 12px; padding: 12px; margin: 8px 0; font-size: 15.5px; }
+.ka-werk small { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.ka-aanw { background: color-mix(in srgb, var(--geel) 45%, transparent); border-radius: 4px; padding: 0 2px; }
+.ka-rij { margin: 10px 0; }
+.ka-rij > b { display: block; font-size: 14px; margin-bottom: 4px; }
+.ka-rij .keuze { margin: 0; }
+.ka-rij .btn { min-height: 44px; }
+.ka-stoel { display: block; width: 100%; max-width: 210px; margin: 0 auto; }
+.ka-stoel .ka-hout { stroke: var(--oranje); stroke-width: 6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ka-stoel .ka-ijz { stroke: var(--text); stroke-width: 3; fill: none; stroke-linecap: round; }
+.ka-stoel .ka-zit { fill: color-mix(in srgb, var(--oranje) 40%, var(--card)); stroke: currentColor; stroke-width: 1.5; }
+.ka-stoel .ka-orn { stroke: var(--accent); stroke-width: 2; fill: none; stroke-linecap: round; }
+.ka-stoel .ka-ornv { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 1.2; }
+.ka-stoel text { font-size: 12px; fill: var(--muted); }
+.ka-stoel { color: var(--text); }
+.ka-vink { display: inline-block; min-width: 22px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .ka-pop { animation: ka-pop .35s ease-out; }
+  @keyframes ka-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+}
+.fig .ka-tl-ok { fill: var(--good); }
+.fig .ka-tl-nok { fill: var(--bad); }
+.fig .ka-tl-lijn { stroke: var(--good); stroke-width: 2.5; stroke-dasharray: 5 3; }
+.ka-lijst { padding-left: 20px; font-size: 14px; }
+.ka-lijst li { margin: 4px 0; }
+.ka-opties .btn:disabled { opacity: 1; color: var(--muted); }
+.ka-opties .btn.goed:disabled, .ka-opties .btn.fout:disabled { color: var(--text); }
+.ka-rij .btn:disabled { opacity: .55; }
+.ka-rij .btn.aan:disabled { opacity: 1; }
