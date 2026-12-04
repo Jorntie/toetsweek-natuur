@@ -9,7 +9,7 @@
     { id: "scheikunde", pad: "../toetsweek-scheikunde/", kort: "Scheikunde", regel: "H10 redox + H13 groene chemie en industrie", icoon: "⚗️", kleur: "#7c3aed" },
     { id: "nlt", pad: "nlt/", kort: "NLT", regel: "de bodem leeft", icoon: "🌱", kleur: "#8a5a17" },
     { id: "kunst", pad: "kunst/", kort: "Kunst algemeen", regel: "romantiek en realisme + kunstanalyse", icoon: "🎨", kleur: "#be185d" },
-    { id: "nederlands-ff", bouw: true, pad: "nederlands/", kort: "Nederlands", regel: "betoog of beschouwing: fast fashion (met bronnen)", icoon: "✍️", kleur: "#d9480f" },
+    { id: "nederlands-ff", pad: "nederlands/", kort: "Nederlands", regel: "betoog of beschouwing: fast fashion (met bronnen)", icoon: "✍️", kleur: "#d9480f" },
     { id: "engels", pad: "../toetsweek-engels/", kort: "Engels", regel: "schrijftoets", icoon: "🇬🇧", kleur: "#c0263b" }
   ];
   const hub = document.getElementById("hub");
